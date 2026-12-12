@@ -2,6 +2,7 @@
 (All dates are DD.MM.YYYY)
 
 #### 0.9.7-SNAPSHOT - Current development snapshot
+- Add ML-KEM768 bindings (#73)
 
 #### 0.9.6 - 2026-11-11
 - Bump kotlin to 2.4.21
