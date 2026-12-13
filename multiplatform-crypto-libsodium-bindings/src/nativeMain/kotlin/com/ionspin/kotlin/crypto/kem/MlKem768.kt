@@ -2,7 +2,7 @@ package com.ionspin.kotlin.crypto.kem
 
 import com.ionspin.kotlin.crypto.GeneralLibsodiumException.Companion.ensureLibsodiumSuccess
 import com.ionspin.kotlin.crypto.util.toPtr
-import kotlinx.cinterop.pin
+import kotlinx.cinterop.usePinned
 import libsodium.crypto_kem_mlkem768_keypair
 import libsodium.crypto_kem_mlkem768_seed_keypair
 import libsodium.crypto_kem_mlkem768_enc
@@ -15,17 +15,13 @@ actual object MlKem768 {
         val publicKey = UByteArray(crypto_kem_mlkem768_PUBLICKEYBYTES)
         val secretKey = UByteArray(crypto_kem_mlkem768_SECRETKEYBYTES)
 
-        val publicKeyPinned = publicKey.pin()
-        val secretKeyPinned = secretKey.pin()
-
-        try {
-            crypto_kem_mlkem768_keypair(
-                publicKeyPinned.toPtr(),
-                secretKeyPinned.toPtr()
-            ).ensureLibsodiumSuccess()
-        } finally {
-            publicKeyPinned.unpin()
-            secretKeyPinned.unpin()
+        publicKey.usePinned { publicKeyPinned ->
+            secretKey.usePinned { secretKeyPinned ->
+                crypto_kem_mlkem768_keypair(
+                    publicKeyPinned.toPtr(),
+                    secretKeyPinned.toPtr()
+                ).ensureLibsodiumSuccess()
+            }
         }
 
         return MlKem768KeyPair(publicKey, secretKey)
@@ -35,20 +31,16 @@ actual object MlKem768 {
         val publicKey = UByteArray(crypto_kem_mlkem768_PUBLICKEYBYTES)
         val secretKey = UByteArray(crypto_kem_mlkem768_SECRETKEYBYTES)
 
-        val publicKeyPinned = publicKey.pin()
-        val secretKeyPinned = secretKey.pin()
-        val seedPinned = seed.pin()
-
-        try {
-            crypto_kem_mlkem768_seed_keypair(
-                publicKeyPinned.toPtr(),
-                secretKeyPinned.toPtr(),
-                seedPinned.toPtr()
-            ).ensureLibsodiumSuccess()
-        } finally {
-            publicKeyPinned.unpin()
-            secretKeyPinned.unpin()
-            seedPinned.unpin()
+        publicKey.usePinned { publicKeyPinned ->
+            secretKey.usePinned { secretKeyPinned ->
+                seed.usePinned { seedPinned ->
+                    crypto_kem_mlkem768_seed_keypair(
+                        publicKeyPinned.toPtr(),
+                        secretKeyPinned.toPtr(),
+                        seedPinned.toPtr()
+                    ).ensureLibsodiumSuccess()
+                }
+            }
         }
 
         return MlKem768KeyPair(publicKey, secretKey)
@@ -58,20 +50,16 @@ actual object MlKem768 {
         val ciphertext = UByteArray(crypto_kem_mlkem768_CIPHERTEXTBYTES)
         val sharedSecret = UByteArray(crypto_kem_mlkem768_SHAREDSECRETBYTES)
 
-        val ciphertextPinned = ciphertext.pin()
-        val sharedSecretPinned = sharedSecret.pin()
-        val publicKeyPinned = publicKey.pin()
-
-        try {
-            crypto_kem_mlkem768_enc(
-                ciphertextPinned.toPtr(),
-                sharedSecretPinned.toPtr(),
-                publicKeyPinned.toPtr()
-            ).ensureLibsodiumSuccess()
-        } finally {
-            ciphertextPinned.unpin()
-            sharedSecretPinned.unpin()
-            publicKeyPinned.unpin()
+        ciphertext.usePinned { ciphertextPinned ->
+            sharedSecret.usePinned { sharedSecretPinned ->
+                publicKey.usePinned { publicKeyPinned ->
+                    crypto_kem_mlkem768_enc(
+                        ciphertextPinned.toPtr(),
+                        sharedSecretPinned.toPtr(),
+                        publicKeyPinned.toPtr()
+                    ).ensureLibsodiumSuccess()
+                }
+            }
         }
 
         return MlKem768Encapsulation(ciphertext, sharedSecret)
@@ -81,23 +69,19 @@ actual object MlKem768 {
         val ciphertext = UByteArray(crypto_kem_mlkem768_CIPHERTEXTBYTES)
         val sharedSecret = UByteArray(crypto_kem_mlkem768_SHAREDSECRETBYTES)
 
-        val ciphertextPinned = ciphertext.pin()
-        val sharedSecretPinned = sharedSecret.pin()
-        val publicKeyPinned = publicKey.pin()
-        val seedPinned = seed.pin()
-
-        try {
-            crypto_kem_mlkem768_enc_deterministic(
-                ciphertextPinned.toPtr(),
-                sharedSecretPinned.toPtr(),
-                publicKeyPinned.toPtr(),
-                seedPinned.toPtr()
-            ).ensureLibsodiumSuccess()
-        } finally {
-            ciphertextPinned.unpin()
-            sharedSecretPinned.unpin()
-            publicKeyPinned.unpin()
-            seedPinned.unpin()
+        ciphertext.usePinned { ciphertextPinned ->
+            sharedSecret.usePinned { sharedSecretPinned ->
+                publicKey.usePinned { publicKeyPinned ->
+                    seed.usePinned { seedPinned ->
+                        crypto_kem_mlkem768_enc_deterministic(
+                            ciphertextPinned.toPtr(),
+                            sharedSecretPinned.toPtr(),
+                            publicKeyPinned.toPtr(),
+                            seedPinned.toPtr()
+                        ).ensureLibsodiumSuccess()
+                    }
+                }
+            }
         }
 
         return MlKem768Encapsulation(ciphertext, sharedSecret)
@@ -107,20 +91,16 @@ actual object MlKem768 {
     actual fun decapsulate(ciphertext : UByteArray, secretKey : UByteArray) : UByteArray {
         val sharedSecret = UByteArray(crypto_kem_mlkem768_SHAREDSECRETBYTES)
 
-        val sharedSecretPinned = sharedSecret.pin()
-        val ciphertextPinned = ciphertext.pin()
-        val secretKeyPinned = secretKey.pin()
-
-        try {
-            crypto_kem_mlkem768_dec(
-                sharedSecretPinned.toPtr(),
-                ciphertextPinned.toPtr(),
-                secretKeyPinned.toPtr()
-            ).ensureLibsodiumSuccess()
-        } finally {
-            sharedSecretPinned.unpin()
-            ciphertextPinned.unpin()
-            secretKeyPinned.unpin()
+        sharedSecret.usePinned { sharedSecretPinned ->
+            ciphertext.usePinned { ciphertextPinned ->
+                secretKey.usePinned { secretKeyPinned ->
+                    crypto_kem_mlkem768_dec(
+                        sharedSecretPinned.toPtr(),
+                        ciphertextPinned.toPtr(),
+                        secretKeyPinned.toPtr()
+                    ).ensureLibsodiumSuccess()
+                }
+            }
         }
 
         return sharedSecret
