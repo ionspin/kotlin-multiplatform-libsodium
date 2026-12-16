@@ -330,6 +330,20 @@ external interface JsSodiumInterface {
 
     // ---- Key exchange end ----
 
+    // ---- KEM ----
+    @JsName("crypto_kem_mlkem768_keypair")
+    fun crypto_kem_mlkem768_keypair() : dynamic
+    @JsName("crypto_kem_mlkem768_seed_keypair")
+    fun crypto_kem_mlkem768_seed_keypair(seed : Uint8Array) : dynamic
+    @JsName("crypto_kem_mlkem768_enc")
+    fun crypto_kem_mlkem768_enc(publicKey : Uint8Array) : dynamic
+    @JsName("crypto_kem_mlkem768_enc_deterministic")
+    fun crypto_kem_mlkem768_enc_deterministic(publicKey : Uint8Array, seed : Uint8Array) : dynamic
+    @JsName("crypto_kem_mlkem768_dec")
+    fun crypto_kem_mlkem768_dec(ciphertext : Uint8Array, privateKey : Uint8Array) : Uint8Array
+
+    // ---- KEM end ----
+
     // -- Stream ----
     @JsName("crypto_stream_chacha20")
     fun crypto_stream_chacha20(outLength: UInt, key: Uint8Array, nonce: Uint8Array) : Uint8Array

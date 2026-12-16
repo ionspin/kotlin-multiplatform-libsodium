@@ -86,6 +86,11 @@ native libsodium library.
 | crypto_hash_sha512_update | :heavy_check_mark: |  
 | crypto_kdf_derive_from_key | :heavy_check_mark: | 
 | crypto_kdf_keygen | :heavy_check_mark: |  
+| crypto_kem_mlkem768_dec | :heavy_check_mark: |
+| crypto_kem_mlkem768_enc | :heavy_check_mark: |
+| crypto_kem_mlkem768_enc_deterministic | :heavy_check_mark: |
+| crypto_kem_mlkem768_keypair | :heavy_check_mark: |
+| crypto_kem_mlkem768_seed_keypair | :heavy_check_mark: |
 | crypto_kx_client_session_keys | :heavy_check_mark: |  
 | crypto_kx_keypair | :heavy_check_mark: |  
 | crypto_kx_seed_keypair | :heavy_check_mark: | 
@@ -265,6 +270,11 @@ native libsodium library.
 | crypto_kdf_blake2b_BYTES_MIN | |   
 | crypto_kdf_blake2b_CONTEXTBYTES | |    
 | crypto_kdf_blake2b_KEYBYTES | |    
+| crypto_kem_mlkem768_CIPHERTEXTBYTES | :heavy_check_mark: |
+| crypto_kem_mlkem768_PUBLICKEYBYTES | :heavy_check_mark: | 
+| crypto_kem_mlkem768_SECRETKEYBYTES | :heavy_check_mark: |
+| crypto_kem_mlkem768_SEEDBYTES | :heavy_check_mark: |
+| crypto_kem_mlkem768_SHAREDSECRETBYTES | :heavy_check_mark: |
 | crypto_kx_PUBLICKEYBYTES | :heavy_check_mark: |   
 | crypto_kx_SECRETKEYBYTES | :heavy_check_mark: |   
 | crypto_kx_SEEDBYTES | :heavy_check_mark: |    

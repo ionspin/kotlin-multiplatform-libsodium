@@ -1176,6 +1176,61 @@ interface JnaLibsodiumInterface : Library {
 //
 //    // ---- Key exchange end ----
 //
+
+//
+//    // ---- ML-KEM 768 ----
+//
+
+    // int crypto_kem_mlkem768_seed_keypair(unsigned char pk[crypto_kem_mlkem768_PUBLICKEYBYTES],
+    // unsigned char sk[crypto_kem_mlkem768_SECRETKEYBYTES],
+    // const unsigned char seed[crypto_kem_mlkem768_SEEDBYTES])
+    fun crypto_kem_mlkem768_seed_keypair(
+        publicKey : ByteArray,
+        secretKey : ByteArray,
+        seed : ByteArray
+    ) : Int
+
+    // int crypto_kem_mlkem768_keypair(unsigned char pk[crypto_kem_mlkem768_PUBLICKEYBYTES],
+    // unsigned char sk[crypto_kem_mlkem768_SECRETKEYBYTES])
+    fun crypto_kem_mlkem768_keypair(
+        publicKey : ByteArray,
+        secretKey : ByteArray
+    ) : Int
+
+    // int crypto_kem_mlkem768_enc(unsigned char ct[crypto_kem_mlkem768_CIPHERTEXTBYTES],
+    // unsigned char ss[crypto_kem_mlkem768_SHAREDSECRETBYTES],
+    // const unsigned char pk[crypto_kem_mlkem768_PUBLICKEYBYTES])
+    fun crypto_kem_mlkem768_enc(
+        ciphertext : ByteArray,
+        sharedSecret : ByteArray,
+        publicKey : ByteArray
+    ) : Int
+
+    // int crypto_kem_mlkem768_enc_deterministic(unsigned char ct[crypto_kem_mlkem768_CIPHERTEXTBYTES],
+    // unsigned char ss[crypto_kem_mlkem768_SHAREDSECRETBYTES],
+    // const unsigned char pk[crypto_kem_mlkem768_PUBLICKEYBYTES],
+    // const unsigned char seed[32])
+    fun crypto_kem_mlkem768_enc_deterministic(
+        ciphertext : ByteArray,
+        sharedSecret : ByteArray,
+        publicKey : ByteArray,
+        seed : ByteArray
+    ) : Int
+
+    // int crypto_kem_mlkem768_dec(unsigned char ss[crypto_kem_mlkem768_SHAREDSECRETBYTES],
+    // const unsigned char ct[crypto_kem_mlkem768_CIPHERTEXTBYTES],
+    // const unsigned char sk[crypto_kem_mlkem768_SECRETKEYBYTES])
+    fun crypto_kem_mlkem768_dec(
+        sharedSecret : ByteArray,
+        ciphertext : ByteArray,
+        secretKey : ByteArray
+    ) : Int
+
+//
+//    // ---- ML-KEM 768 end ----
+//
+
+
 //    // -- Stream ----
 
     //    int crypto_stream_chacha20(unsigned char *c, unsigned long long clen,
